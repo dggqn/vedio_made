@@ -1,0 +1,12 @@
+# Local generated files
+.DS_Store
+Thumbs.db
+
+# AI/video generation outputs
+outputs/
+renders/
+tmp/
+
+# Editor state
+.vscode/
+.idea/

@@ -1,0 +1,75 @@
+{
+  "projectName": "small_video",
+  "memoryKey": "small-video",
+  "description": "AI short-drama script creation workspace",
+  "language": "zh-CN",
+  "defaultFormat": {
+    "aspectRatio": "9:16",
+    "targetDurationSeconds": {
+      "min": 60,
+      "max": 180
+    },
+    "episodeStructure": [
+      "opening_hook",
+      "conflict_escalation",
+      "reversal",
+      "cliffhanger_or_emotional_payoff"
+    ]
+  },
+  "creativeStandards": {
+    "scriptGranularity": "scene-based",
+    "dialogueStyle": "short, performable, character-driven",
+    "visualDirection": "specific enough for image or video generation",
+    "requiredSceneFields": [
+      "sceneId",
+      "location",
+      "timeOfDay",
+      "characters",
+      "action",
+      "dialogue",
+      "visualPrompt",
+      "audioNotes",
+      "shotNotes"
+    ]
+  },
+  "paths": {
+    "bible": "bible/",
+    "episodes": "episodes/",
+    "scripts": "scripts/",
+    "novels": "novels/",
+    "prompts": "prompts/",
+    "production": "production/",
+    "templates": "templates/",
+    "schemas": "schemas/",
+    "agents": ".agents/",
+    "workflow": "workflow/",
+    "reports": "reports/"
+  },
+  "agentTeam": [
+    {
+      "id": "creative-author",
+      "displayName": "主创/作者",
+      "role": "故事核心、人物、风格和最终内容方向"
+    },
+    {
+      "id": "plot-outline",
+      "displayName": "剧情策划/大纲",
+      "role": "世界观、章节结构、剧情节奏和分集大纲"
+    },
+    {
+      "id": "writer-collaborator",
+      "displayName": "写手/协作者",
+      "role": "具体章节、场景、动作、对白和 AI 生成提示"
+    },
+    {
+      "id": "editor",
+      "displayName": "编辑",
+      "role": "质量、市场方向、节奏问题和修改意见"
+    },
+    {
+      "id": "polish-proofreader",
+      "displayName": "润色/校对",
+      "role": "语言优化、错字病句、前后矛盾和格式检查"
+    }
+  ]
+}

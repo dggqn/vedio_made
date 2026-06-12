@@ -1,0 +1,89 @@
+{
+  "project": "small_video",
+  "memoryKey": "small-video",
+  "lead": {
+    "role": "project-manager",
+    "name": "Codex 项目负责人",
+    "responsibilities": [
+      "接收用户目标",
+      "拆解任务",
+      "调度子 agent",
+      "审核交付物",
+      "汇报进度与风险",
+      "更新项目记忆"
+    ]
+  },
+  "agents": [
+    {
+      "id": "creative-author",
+      "displayName": "主创/作者",
+      "definition": ".agents/creative-author.md",
+      "owns": [
+        "故事核心",
+        "人物",
+        "风格",
+        "最终内容方向"
+      ],
+      "primaryPaths": [
+        "bible/"
+      ]
+    },
+    {
+      "id": "plot-outline",
+      "displayName": "剧情策划/大纲",
+      "definition": ".agents/plot-outline.md",
+      "owns": [
+        "世界观拆解",
+        "章节结构",
+        "剧情节奏",
+        "分集大纲"
+      ],
+      "primaryPaths": [
+        "episodes/"
+      ]
+    },
+    {
+      "id": "writer-collaborator",
+      "displayName": "写手/协作者",
+      "definition": ".agents/writer-collaborator.md",
+      "owns": [
+        "具体章节",
+        "场景正文",
+        "动作对白",
+        "AI 画面与声音提示"
+      ],
+      "primaryPaths": [
+        "scripts/"
+      ]
+    },
+    {
+      "id": "editor",
+      "displayName": "编辑",
+      "definition": ".agents/editor.md",
+      "owns": [
+        "质量",
+        "市场方向",
+        "节奏问题",
+        "修改意见"
+      ],
+      "primaryPaths": [
+        "scripts/",
+        "episodes/"
+      ]
+    },
+    {
+      "id": "polish-proofreader",
+      "displayName": "润色/校对",
+      "definition": ".agents/polish-proofreader.md",
+      "owns": [
+        "语言优化",
+        "错字病句",
+        "前后矛盾",
+        "格式检查"
+      ],
+      "primaryPaths": [
+        "scripts/"
+      ]
+    }
+  ]
+}

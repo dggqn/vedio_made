@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.small-video/schemas/script.schema.json",
+  "title": "AI Short Drama Episode Script",
+  "type": "object",
+  "required": [
+    "seriesTitle",
+    "episodeNumber",
+    "episodeTitle",
+    "logline",
+    "durationSeconds",
+    "characters",
+    "scenes"
+  ],
+  "properties": {
+    "seriesTitle": {
+      "type": "string"
+    },
+    "episodeNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "episodeTitle": {
+      "type": "string"
+    },
+    "logline": {
+      "type": "string"
+    },
+    "durationSeconds": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 300
+    },
+    "tone": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "role",
+          "motivation"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "motivation": {
+            "type": "string"
+          },
+          "visualDescription": {
+            "type": "string"
+          },
+          "speechPattern": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "sceneId",
+          "location",
+          "timeOfDay",
+          "characters",
+          "action",
+          "dialogue",
+          "visualPrompt"
+        ],
+        "properties": {
+          "sceneId": {
+            "type": "string"
+          },
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "location": {
+            "type": "string"
+          },
+          "timeOfDay": {
+            "type": "string"
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dramaticPurpose": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "dialogue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "speaker",
+                "line"
+              ],
+              "properties": {
+                "speaker": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "string"
+                },
+                "emotion": {
+                  "type": "string"
+                },
+                "subtext": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "visualPrompt": {
+            "type": "string"
+          },
+          "audioNotes": {
+            "type": "string"
+          },
+          "shotNotes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "endingHook": {
+      "type": "string"
+    },
+    "productionNotes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
