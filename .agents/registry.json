@@ -2,18 +2,45 @@
   "project": "small_video",
   "memoryKey": "small-video",
   "lead": {
-    "role": "project-manager",
-    "name": "Codex 项目负责人",
+    "role": "main-agent",
+    "name": "主智能体",
     "responsibilities": [
       "接收用户目标",
       "拆解任务",
-      "调度子 agent",
-      "审核交付物",
-      "汇报进度与风险",
-      "更新项目记忆"
+      "调度子智能体",
+      "验收交付物",
+      "汇报进度与风险"
+    ],
+    "executionBoundary": [
+      "主智能体只负责调度、验收、整合和汇报",
+      "主智能体不直接执行创作、正文改写、审稿、校对、配置实现、仓库规则维护或 Git 操作"
     ]
   },
   "agents": [
+    {
+      "id": "project-manager",
+      "displayName": "项目管理 / 仓库规则子智能体",
+      "definition": ".agents/project-manager.md",
+      "owns": [
+        "项目统筹执行",
+        "项目规则维护",
+        "流程配置维护",
+        "子智能体注册维护",
+        "Git 操作",
+        "本地仓库初始化",
+        "提交",
+        "分支",
+        "远程/GitHub 准备",
+        "AGENTS/README/workflow/.agents 维护"
+      ],
+      "primaryPaths": [
+        "AGENTS.md",
+        "README.md",
+        "workflow/",
+        ".agents/"
+      ],
+      "responsibilityRule": "Git、本地仓库初始化、提交、分支、远程/GitHub 准备，以及 AGENTS/README/workflow/.agents 等项目规则/流程配置维护，都归同一个项目管理/仓库规则子智能体负责执行；主智能体只负责调度、验收、汇报。"
+    },
     {
       "id": "creative-author",
       "displayName": "主创/作者",

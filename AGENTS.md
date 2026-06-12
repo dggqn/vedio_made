@@ -26,6 +26,8 @@
 - The main agent that communicates directly with the user is responsible only for coordination, task breakdown, sub-agent scheduling, acceptance review, integration, progress/risk/result reporting.
 - The main agent must not directly perform concrete execution work such as creative drafting, body-text rewriting, review, proofreading, or configuration implementation.
 - Any task that changes content or files must be assigned to the corresponding sub-agent for execution. The main agent only reviews, integrates, and reports the result to the user.
+- Git, local repository initialization, commits, branches, remote/GitHub preparation, and maintenance of project rules or workflow configuration files such as `AGENTS.md`, `README.md`, `workflow/`, and `.agents/` are all execution responsibilities of the project management / repository rules sub-agent.
+- For repository rules and workflow configuration work, the main agent only schedules the project management / repository rules sub-agent, reviews acceptance criteria, and reports results.
 
 ## Script Standards
 
